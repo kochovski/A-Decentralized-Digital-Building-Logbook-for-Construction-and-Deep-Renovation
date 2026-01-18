@@ -1,0 +1,172 @@
+{
+  "message": "Building credential issued",
+  "result": {
+    "vcId": "vc-1744112966027",
+    "finalVC": {
+      "id": "vc-1744112966027",
+      "credentialPayload": {
+        "sub": "did:ethr:0x4268:0x8591BA81A51562bF678dB57B6aB0752d36EA8e44",
+        "nbf": 1744112966,
+        "vc": {
+          "@context": [
+            "https://www.w3.org/2018/credentials/v1",
+            "https://example.org/ifc/v1"
+          ],
+          "type": [
+            "VerifiableCredential",
+            "IFCBuildingCredential"
+          ],
+          "credentialSubject": {
+            "buildingData": {
+              "building": {
+                "name": "Hospital",
+                "location": {
+                  "address": "XXXXX",
+                  "coordinates": {
+                    "latitude": 1111,
+                    "longitude": 1111
+                  }
+                },
+                "constructionYear": 1912,
+                "renovationYear": 2015,
+                "type": "Commercial/Institutional",
+                "floorArea": 18500,
+                "storeys": 7,
+                "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBuilding"
+              },
+              "components": [
+                {
+                  "name": "Exterior Walls",
+                  "material": [
+                    "Brick",
+                    "Limestone",
+                    "Insulation Foam (added 2015)"
+                  ],
+                  "renovated": true,
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWall",
+                  "did": "did:ethr:0x4268:0x514a68dee707d52e33779f012b06c2f93b6b12ec",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWall",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0x514a68dee707d52e33779f012b06c2f93b6b12ec",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWall",
+                    "relation": "owl:sameAs"
+                  }
+                },
+                {
+                  "name": "Roof",
+                  "material": [
+                    "Slate (original)",
+                    "Thermoplastic membrane (2015)"
+                  ],
+                  "renovated": true,
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcRoof",
+                  "did": "did:ethr:0x4268:0x54a7b2f6d7851ce85af5f6b28dc413c34cab918d",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcRoof",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0x54a7b2f6d7851ce85af5f6b28dc413c34cab918d",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcRoof",
+                    "relation": "owl:sameAs"
+                  }
+                },
+                {
+                  "name": "Windows",
+                  "material": [
+                    "Wood frame (original)",
+                    "Aluminum-clad, double-glazed (2015)"
+                  ],
+                  "glazingType": "Low-E double-glazing",
+                  "renovated": true,
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWindow",
+                  "did": "did:ethr:0x4268:0x747696c2591109e94d293375d49ae6791ea2bc13",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWindow",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0x747696c2591109e94d293375d49ae6791ea2bc13",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcWindow",
+                    "relation": "owl:sameAs"
+                  }
+                },
+                {
+                  "name": "HVAC System",
+                  "type": "Geothermal heat pump (2015)",
+                  "efficiencyRating": "COP 4.5",
+                  "renovated": true,
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcSystem",
+                  "did": "did:ethr:0x4268:0xd83a2a3554298942cd2e61a458e5d425f283e817",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcSystem",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0xd83a2a3554298942cd2e61a458e5d425f283e817",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcSystem",
+                    "relation": "owl:sameAs"
+                  }
+                },
+                {
+                  "name": "Lighting",
+                  "type": "LED with motion sensors",
+                  "renovated": true,
+                  "powerDensity": "5 W/m²",
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcElectricDistributionSystem",
+                  "did": "did:ethr:0x4268:0x0701531d2e1b6d8f727466f4c177b91c01dca59b",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcElectricDistributionSystem",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0x0701531d2e1b6d8f727466f4c177b91c01dca59b",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcElectricDistributionSystem",
+                    "relation": "owl:sameAs"
+                  }
+                },
+                {
+                  "name": "Structure",
+                  "material": [
+                    "Reinforced Concrete",
+                    "Steel Beams"
+                  ],
+                  "renovated": false,
+                  "IFC-OWL_Reference": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBuildingElementProxy",
+                  "did": "did:ethr:0x4268:0xf7051f79eb36addb25355a3b49d0f132fbea9dad",
+                  "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBuildingElementProxy",
+                  "didIfcMapping": {
+                    "did": "did:ethr:0x4268:0xf7051f79eb36addb25355a3b49d0f132fbea9dad",
+                    "ifcUri": "http://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#IfcBuildingElementProxy",
+                    "relation": "owl:sameAs"
+                  }
+                }
+              ],
+              "materials": [
+                "Brick",
+                "Limestone",
+                "Reinforced Concrete",
+                "Steel",
+                "Thermoplastic Membrane",
+                "Insulation Foam",
+                "Aluminum",
+                "Glass (Low-E)",
+                "Wood (original)"
+              ],
+              "energyEfficiency": {
+                "preRenovationRating": "E",
+                "postRenovationRating": "B+",
+                "certifications": [
+                  {
+                    "type": "LEED Silver",
+                    "dateAwarded": "2016-03-01"
+                  },
+                  {
+                    "type": "ENERGY STAR",
+                    "dateAwarded": "2017-08-15"
+                  }
+                ],
+                "annualEnergyUse": {
+                  "preRenovation_kWh": 1200000,
+                  "postRenovation_kWh": 690000
+                }
+              }
+            }
+          }
+        }
+      },
+      "jwt": "eyJhbGciOiJFUzI1NksiLCJ0eXAiOiJKV1QifQ.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSIsImh0dHBzOi8vZXhhbXBsZS5vcmcvaWZjL3YxIl0sInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJJRkNCdWlsZGluZ0NyZWRlbnRpYWwiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiYnVpbGRpbmdEYXRhIjp7ImJ1aWxkaW5nIjp7Im5hbWUiOiJIb3NwaXRhbCIsImxvY2F0aW9uIjp7ImFkZHJlc3MiOiJYWFhYWCIsImNvb3JkaW5hdGVzIjp7ImxhdGl0dWRlIjoxMTExLCJsb25naXR1ZGUiOjExMTF9fSwiY29uc3RydWN0aW9uWWVhciI6MTkxMiwicmVub3ZhdGlvblllYXIiOjIwMTUsInR5cGUiOiJDb21tZXJjaWFsL0luc3RpdHV0aW9uYWwiLCJmbG9vckFyZWEiOjE4NTAwLCJzdG9yZXlzIjo3LCJJRkMtT1dMX1JlZmVyZW5jZSI6Imh0dHA6Ly9zdGFuZGFyZHMuYnVpbGRpbmdzbWFydC5vcmcvSUZDL0RFVi9JRkM0L0FERDJfVEMxL09XTCNJZmNCdWlsZGluZyJ9LCJjb21wb25lbnRzIjpbeyJuYW1lIjoiRXh0ZXJpb3IgV2FsbHMiLCJtYXRlcmlhbCI6WyJCcmljayIsIkxpbWVzdG9uZSIsIkluc3VsYXRpb24gRm9hbSAoYWRkZWQgMjAxNSkiXSwicmVub3ZhdGVkIjp0cnVlLCJJRkMtT1dMX1JlZmVyZW5jZSI6Imh0dHA6Ly9zdGFuZGFyZHMuYnVpbGRpbmdzbWFydC5vcmcvSUZDL0RFVi9JRkM0L0FERDJfVEMxL09XTCNJZmNXYWxsIn0seyJuYW1lIjoiUm9vZiIsIm1hdGVyaWFsIjpbIlNsYXRlIChvcmlnaW5hbCkiLCJUaGVybW9wbGFzdGljIG1lbWJyYW5lICgyMDE1KSJdLCJyZW5vdmF0ZWQiOnRydWUsIklGQy1PV0xfUmVmZXJlbmNlIjoiaHR0cDovL3N0YW5kYXJkcy5idWlsZGluZ3NtYXJ0Lm9yZy9JRkMvREVWL0lGQzQvQUREMl9UQzEvT1dMI0lmY1Jvb2YifSx7Im5hbWUiOiJXaW5kb3dzIiwibWF0ZXJpYWwiOlsiV29vZCBmcmFtZSAob3JpZ2luYWwpIiwiQWx1bWludW0tY2xhZCwgZG91YmxlLWdsYXplZCAoMjAxNSkiXSwiZ2xhemluZ1R5cGUiOiJMb3ctRSBkb3VibGUtZ2xhemluZyIsInJlbm92YXRlZCI6dHJ1ZSwiSUZDLU9XTF9SZWZlcmVuY2UiOiJodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lGQy9ERVYvSUZDNC9BREQyX1RDMS9PV0wjSWZjV2luZG93In0seyJuYW1lIjoiSFZBQyBTeXN0ZW0iLCJ0eXBlIjoiR2VvdGhlcm1hbCBoZWF0IHB1bXAgKDIwMTUpIiwiZWZmaWNpZW5jeVJhdGluZyI6IkNPUCA0LjUiLCJyZW5vdmF0ZWQiOnRydWUsIklGQy1PV0xfUmVmZXJlbmNlIjoiaHR0cDovL3N0YW5kYXJkcy5idWlsZGluZ3NtYXJ0Lm9yZy9JRkMvREVWL0lGQzQvQUREMl9UQzEvT1dMI0lmY1N5c3RlbSJ9LHsibmFtZSI6IkxpZ2h0aW5nIiwidHlwZSI6IkxFRCB3aXRoIG1vdGlvbiBzZW5zb3JzIiwicmVub3ZhdGVkIjp0cnVlLCJwb3dlckRlbnNpdHkiOiI1IFcvbcKyIiwiSUZDLU9XTF9SZWZlcmVuY2UiOiJodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lGQy9ERVYvSUZDNC9BREQyX1RDMS9PV0wjSWZjRWxlY3RyaWNEaXN0cmlidXRpb25TeXN0ZW0ifSx7Im5hbWUiOiJTdHJ1Y3R1cmUiLCJtYXRlcmlhbCI6WyJSZWluZm9yY2VkIENvbmNyZXRlIiwiU3RlZWwgQmVhbXMiXSwicmVub3ZhdGVkIjpmYWxzZSwiSUZDLU9XTF9SZWZlcmVuY2UiOiJodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lGQy9ERVYvSUZDNC9BREQyX1RDMS9PV0wjSWZjQnVpbGRpbmdFbGVtZW50UHJveHkifV0sIm1hdGVyaWFscyI6WyJCcmljayIsIkxpbWVzdG9uZSIsIlJlaW5mb3JjZWQgQ29uY3JldGUiLCJTdGVlbCIsIlRoZXJtb3BsYXN0aWMgTWVtYnJhbmUiLCJJbnN1bGF0aW9uIEZvYW0iLCJBbHVtaW51bSIsIkdsYXNzIChMb3ctRSkiLCJXb29kIChvcmlnaW5hbCkiXSwiZW5lcmd5RWZmaWNpZW5jeSI6eyJwcmVSZW5vdmF0aW9uUmF0aW5nIjoiRSIsInBvc3RSZW5vdmF0aW9uUmF0aW5nIjoiQisiLCJjZXJ0aWZpY2F0aW9ucyI6W3sidHlwZSI6IkxFRUQgU2lsdmVyIiwiZGF0ZUF3YXJkZWQiOiIyMDE2LTAzLTAxIn0seyJ0eXBlIjoiRU5FUkdZIFNUQVIiLCJkYXRlQXdhcmRlZCI6IjIwMTctMDgtMTUifV0sImFubnVhbEVuZXJneVVzZSI6eyJwcmVSZW5vdmF0aW9uX2tXaCI6MTIwMDAwMCwicG9zdFJlbm92YXRpb25fa1doIjo2OTAwMDB9fX19fSwic3ViIjoiZGlkOmV0aHI6MHg0MjY4OjB4ODU5MUJBODFBNTE1NjJiRjY3OGRCNTdCNmFCMDc1MmQzNkVBOGU0NCIsIm5iZiI6MTc0NDExMjk2NiwiaXNzIjoiZGlkOmV0aHI6MHg0MjY4OjB4MUFFMTQwODAwODUyNUYyRDJGOTdEM0U2RDM5NTI1MjBlQzcyNDgyZCJ9.Bhl_lxGL3QxKV5m3fQLymTkwW8i9LnL6_m9p-P_8HtuEeW6qq48bYkrbNbw4WYpu7S6yov8R5eEBvvFT0ntM6gE",
+      "subjectDid": "did:ethr:0x4268:0x8591BA81A51562bF678dB57B6aB0752d36EA8e44",
+      "issuerDid": "did:ethr:0x4268:0x1AE1408008525F2D2F97D3E6D3952520eC72482d",
+      "jwtNeedsResign": true
+    }
+  }
+}

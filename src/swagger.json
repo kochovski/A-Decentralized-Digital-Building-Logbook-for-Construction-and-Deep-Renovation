@@ -1,0 +1,620 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "DID:Ethr Holesky Service",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/did/owner": {
+      "post": {
+        "summary": "Create DID from a fixed private key",
+        "operationId": "createDIDOwner",
+        "responses": {
+          "200": {
+            "description": "DID created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "DID created successfully"
+                    },
+                    "did": {
+                      "type": "string",
+                      "example": "did:ethr:0x1234..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/did/subject": {
+      "post": {
+        "summary": "Create DID from a random wallet key",
+        "operationId": "createDIDSubject",
+        "responses": {
+          "200": {
+            "description": "DID created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "DID created successfully"
+                    },
+                    "did": {
+                      "type": "string",
+                      "example": "did:ethr:0x4567..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/did/resolve": {
+      "get": {
+        "summary": "Resolve DID",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "description": "DID to be resolved",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "resolveDID",
+        "responses": {
+          "200": {
+            "description": "DID resolved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Owner DID resolved successfully"
+                    },
+                    "didDocument": {
+                      "type": "object",
+                      "example": {
+                        "did": "did:ethr:0x1234abcd",
+                        "owner": "0x1234abcd"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/did/revoke": {
+      "delete": {
+        "summary": "Revoke DID",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "description": "DID to be revoked",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pkey",
+            "in": "query",
+            "required": true,
+            "description": "DID private key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "revokeDID",
+        "responses": {
+          "200": {
+            "description": "DID revoked successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Owner DID revoked successfully"
+                    },
+                    "transactionHash": {
+                      "type": "string",
+                      "example": "0xabc123..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/vc": {
+      "post": {
+        "summary": "Issue a Verifiable Credential (building data)",
+        "operationId": "issueBuildingCredential",
+        "requestBody": {
+          "description": "Building data to be included in the credential",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingMaterials": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "concrete",
+                      "steel",
+                      "glass"
+                    ]
+                  },
+                  "energyEfficiency": {
+                    "type": "string",
+                    "example": "A+"
+                  },
+                  "ifcReference": {
+                    "type": "string",
+                    "example": "IFC4_3#BuildingElement"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Building credential issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Building credential issued"
+                    },
+                    "vcId": {
+                      "type": "string",
+                      "example": "b98f63bf-7f19-402c-b704-12686f220f21"
+                    },
+                    "jwt": {
+                      "type": "string",
+                      "example": "eyJhbGciOiJFUzI1NksifQ..."
+                    },
+                    "issuer": {
+                      "type": "string",
+                      "example": "did:ethr:0x1234..."
+                    },
+                    "subject": {
+                      "type": "string",
+                      "example": "did:ethr:0x4567..."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "get": {
+        "summary": "Fetch all Verifiable Credentials",
+        "operationId": "fetchAllBuildingCredentials",
+        "responses": {
+          "200": {
+            "description": "Building credentials fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Building credentials fetched successfully"
+                    },
+                    "credentials": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "jwt": {
+                            "type": "string"
+                          },
+                          "issuer": {
+                            "type": "string"
+                          },
+                          "subject": {
+                            "type": "string"
+                          },
+                          "data": {
+                            "type": "object",
+                            "properties": {
+                              "buildingMaterials": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "energyEfficiency": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": "b98f63bf-7f19-402c-b704-12686f220f21",
+                          "jwt": "eyJhbGciOiJFUzI1NksifQ...",
+                          "issuer": "did:ethr:0x1234...",
+                          "subject": "did:ethr:0x4567...",
+                          "data": {
+                            "buildingMaterials": [
+                              "concrete",
+                              "glass"
+                            ],
+                            "energyEfficiency": "A+"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/vc/{id}": {
+      "put": {
+        "summary": "Update a specific VC by ID",
+        "operationId": "updateBuildingCredential",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The VC ID to update",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "b98f63bf-7f19-402c-b704-12686f220f21"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated building data or credential fields",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buildingMaterials": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "steel",
+                      "glass"
+                    ]
+                  },
+                  "energyEfficiency": {
+                    "type": "string",
+                    "example": "B"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Building credential updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Building credential updated"
+                    },
+                    "updatedVC": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "b98f63bf-7f19-402c-b704-12686f220f21"
+                        },
+                        "jwt": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJFUzI1NksifQ..."
+                        },
+                        "issuer": {
+                          "type": "string",
+                          "example": "did:ethr:0x1234..."
+                        },
+                        "subject": {
+                          "type": "string",
+                          "example": "did:ethr:0x4567..."
+                        },
+                        "data": {
+                          "type": "object",
+                          "example": {
+                            "buildingMaterials": [
+                              "steel",
+                              "glass"
+                            ],
+                            "energyEfficiency": "B"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a specific VC by ID",
+        "operationId": "deleteBuildingCredential",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The VC ID to delete",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "b98f63bf-7f19-402c-b704-12686f220f21"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Building credential deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Building credential deleted"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  ,
+    "/perf/did/subject": {
+      "post": {
+        "summary": "Performance: create 100 subject DIDs",
+        "description": "Creates 100 subject DIDs, measures the time taken for each creation and writes the results to a CSV file. Results are stored in `subject_did_create_times.csv`. This endpoint is intended for benchmarking only.",
+        "operationId": "perfCreateSubjectDIDs",
+        "responses": {
+          "200": {
+            "description": "Subject DIDs created and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Bad Request" },
+          "500": { "description": "Internal Server Error" }
+        }
+      }
+    },
+    "/perf/did/resolve": {
+      "get": {
+        "summary": "Performance: resolve 100 subject DIDs",
+        "description": "Resolves all subject DIDs previously created via `/perf/did/subject`, measures the time taken to resolve each DID and records the results to a CSV file.",
+        "operationId": "perfResolveSubjectDIDs",
+        "responses": {
+          "200": {
+            "description": "Subject DIDs resolved and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No subject DIDs to resolve" },
+          "500": { "description": "Internal Server Error" }
+        }
+      }
+    },
+    "/perf/vc": {
+      "post": {
+        "summary": "Performance: issue 100 verifiable credentials",
+        "description": "Issues 100 verifiable credentials with random metadata. The time taken to issue each credential is measured and recorded to a CSV file.",
+        "operationId": "perfIssueVCs",
+        "responses": {
+          "200": {
+            "description": "Verifiable credentials issued and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "500": { "description": "Internal Server Error" }
+        }
+      },
+      "get": {
+        "summary": "Performance: fetch verifiable credentials 100 times",
+        "description": "Invokes the existing fetchAllBuildingCredentials function 100 times and records the time taken for each invocation to a CSV file.",
+        "operationId": "perfFetchVCs",
+        "responses": {
+          "200": {
+            "description": "Verifiable credentials fetched and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "500": { "description": "Internal Server Error" }
+        }
+      },
+      "delete": {
+        "summary": "Performance: delete all verifiable credentials",
+        "description": "Deletes all verifiable credentials created during the performance run. Each deletion is timed and recorded to a CSV file.",
+        "operationId": "perfDeleteVCs",
+        "responses": {
+          "200": {
+            "description": "Verifiable credentials deleted and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No verifiable credentials to delete" },
+          "500": { "description": "Internal Server Error" }
+        }
+      }
+    },
+    "/perf/vc/update": {
+      "put": {
+        "summary": "Performance: update a verifiable credential 100 times",
+        "description": "Updates a single verifiable credential 100 times, making minor random changes to its metadata. Each update is timed and the results are saved to a CSV file.",
+        "operationId": "perfUpdateVCs",
+        "responses": {
+          "200": {
+            "description": "Verifiable credential updated repeatedly and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No verifiable credentials to update" },
+          "500": { "description": "Internal Server Error" }
+        }
+      }
+    },
+    "/perf/did/revoke": {
+      "delete": {
+        "summary": "Performance: revoke 100 subject DIDs",
+        "description": "Revokes all subject DIDs that were created during the performance run. Each revocation is timed and recorded to a CSV file.",
+        "operationId": "perfRevokeDIDs",
+        "responses": {
+          "200": {
+            "description": "Subject DIDs revoked and timing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "csvFile": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No subject DIDs to revoke" },
+          "500": { "description": "Internal Server Error" }
+        }
+      }
+    }
+  }
+}
